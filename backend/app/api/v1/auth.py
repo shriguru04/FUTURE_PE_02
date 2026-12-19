@@ -18,8 +18,13 @@ _DUMMY_HASH = hash_password("timing-equaliser")  # verified against when the ema
 def _set_cookie(response: Response, user: User) -> None:
     s = get_settings()
     response.set_cookie(
-        s.cookie_name, create_access_token(str(user.id)), max_age=s.access_token_minutes * 60,
-        httponly=True, secure=s.cookie_secure, samesite="lax", path="/",
+        key=s.cookie_name,
+        value=create_access_token(str(user.id)),
+        max_age=s.access_token_minutes * 60,
+        httponly=True,
+        secure=True,
+        samesite="none",
+        path="/",
     )
 
 
