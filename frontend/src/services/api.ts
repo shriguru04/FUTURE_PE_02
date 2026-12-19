@@ -12,7 +12,9 @@ export class ApiError extends Error {
   }
 }
 
-export const api = axios.create({ baseURL: '/api/v1', withCredentials: true, timeout: 120000 })
+export const api = axios.create({  baseURL: `${import.meta.env.VITE_API_BASE_URL}/api/v1`,
+  withCredentials: true,
+  timeout: 120000, })
 
 api.interceptors.response.use(
   (r) => r,
