@@ -72,7 +72,7 @@ app.add_middleware(
 app.include_router(api_router)
 
 
-@app.get("/", tags=["meta"])
+@app.api_route("/", methods=["GET", "HEAD"], tags=["meta"])
 def root():
     return {
         "name": "AdCraft AI API",
